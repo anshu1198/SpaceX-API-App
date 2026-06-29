@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpaceX Launch Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🚀 SpaceX Launch Dashboard</h1>
+    
+    <div class="filters">
+      <input type="text" id="search" placeholder="Search mission name or details...">
+      
+      <select id="yearFilter">
+        <option value="">All Years</option>
+      </select>
+      
+      <select id="statusFilter">
+        <option value="">All Statuses</option>
+        <option value="success">Success</option>
+        <option value="failed">Failed</option>
+        <option value="upcoming">Upcoming</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading Mission Telemetry...</p>
+  </div>
+
+  <!-- Error / Warning Messages -->
+  <div id="error"></div>
+
+  <!-- Grid of Mission Cards -->
+  <main id="missions" class="grid"></main>
+
+  <!-- Detail Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <span id="close" class="close-btn" aria-label="Close modal">&times;</span>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
